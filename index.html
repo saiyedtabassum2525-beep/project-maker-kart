@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electro Bazar — Electronics & DIY Store</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #1d4ed8;
+      --brand-dark: #1e3a8a;
+      --accent: #f97316;
+      --ok: #15803d;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .logo span { color: #60a5fa; }
+    .search-wrap { flex: 1; min-width: 200px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .cart-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .cat-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .hero {
+      margin: 16px;
+      padding: 24px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, #1e3a8a, #2563eb);
+      color: #fff;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .hero p { margin: 0; opacity: 0.92; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 0 16px 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .title { font-weight: 700; font-size: 0.98rem; cursor: pointer; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--brand-dark); }
+    .mrp { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #334155; }
+    .btn.danger { background: var(--danger); }
+    .btn.ok { background: var(--ok); }
+    .drawer, .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 14px;
+    }
+    .drawer.open, .modal.open { display: flex; }
+    .panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .panel.wide { max-width: 920px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .field { flex: 1; min-width: 180px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #dcfce7; color: var(--ok); }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    /* ग्राहक से छुपा हुआ सामान्य डॉट ट्रिगर */
+    .secret-dot {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="brandLogo">Electro <span>Bazar</span></div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Earphones, cables, sensors, kits खोजें..." />
+    </div>
+    <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <nav class="cats" id="categoryBar"></nav>
+
+  <section class="hero">
+    <h1>Electro Bazar</h1>
+    <p>Tested electronics, accessories &amp; DIY parts — सीधा आपके पते पर ऑर्डर करें।</p>
+  </section>
+
+  <main class="grid" id="productGrid"></main>
+
+  <footer>
+    <span>© Electro Bazar — Fast Dispatch Across India</span>
+    <button class="secret-dot" id="secretTrigger" title="v1.0">•</button>
+  </footer>
+    <!-- Product Detail Modal -->
+  <div class="modal" id="productModal">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="pmTitle" style="margin:0;">Product Details</h3>
+        <button class="btn secondary" style="width:auto; padding:6px 12px;" id="closeProductModal">✕</button>
+      </div>
+      <img id="pmImg" src="" alt="" style="width:100%; height:220px; object-fit:cover; border-radius:8px; background:#f1f5f9; margin-bottom:10px;" />
+      <p id="pmDesc" style="color:#334155; font-size:0.93rem; line-height:1.5; margin:0 0 12px;"></p>
+      <div class="price-row" style="margin-bottom:14px;">
+        <span class="price" id="pmPrice">₹0</span>
+        <span class="mrp" id="pmMrp"></span>
+        <span class="badge" id="pmCat"></span>
+      </div>
+      <button class="btn" id="pmAddBtn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer & Checkout Form -->
+  <div class="drawer" id="cartDrawer">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Your Cart &amp; Checkout</h3>
+        <button class="btn secondary" style="width:auto; padding:6px 12px;" id="closeCartBtn">✕</button>
+      </div>
+
+      <div id="cartItems" style="margin-bottom:12px;"></div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; padding:10px 0; border-top:1px solid var(--border); margin-bottom:12px;">
+        <span>Total Payable</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="field">
+          <label>पूरा नाम (Full Name) *</label>
+          <input type="text" id="custName" required placeholder="अपना नाम लिखें" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>मोबाइल नंबर (Phone) *</label>
+            <input type="tel" id="custPhone" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label>पिनकोड (Pincode) *</label>
+            <input type="text" id="custPin" required placeholder="e.g. 395002" />
+          </div>
+        </div>
+        <div class="field">
+          <label>पूरा पता (Delivery Address) *</label>
+          <textarea id="custAddress" rows="2" required placeholder="मकान नंबर, गली, इलाक़ा, शहर, राज्य"></textarea>
+        </div>
+        <div class="field">
+          <label>नोट (Optional)</label>
+          <input type="text" id="custNote" placeholder="डिलीवरी के लिए कोई खास निर्देश" />
+        </div>
+        <button type="submit" class="btn ok" id="placeOrderBtn">Place Order (Cash / Confirm via Email)</button>
+        <p id="orderStatus" style="font-size:0.88rem; margin:10px 0 0; font-weight:600;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Password Modal -->
+  <div class="modal" id="authModal">
+    <div class="panel" style="max-width:380px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Access Code</h3>
+        <button class="btn secondary" style="width:auto; padding:6px 12px;" id="closeAuthBtn">✕</button>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter code" />
+      </div>
+      <button class="btn" id="adminLoginBtn">Unlock</button>
+      <p id="authMsg" style="color:var(--danger); font-size:0.85rem; margin:8px 0 0;"></p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal" id="adminModal">
+    <div class="panel wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">Electro Bazar — Admin Panel</h2>
+        <button class="btn secondary" style="width:auto; padding:6px 14px;" id="closeAdminBtn">Close</button>
+      </div>
+
+      <!-- Profit Summary Cards -->
+      <div class="row" style="margin-bottom:14px;">
+        <div class="card" style="flex:1; min-width:140px; padding:10px; gap:4px;">
+          <span style="font-size:0.8rem; color:var(--muted);">Total Products</span>
+          <strong id="statProducts" style="font-size:1.3rem;">0</strong>
+        </div>
+        <div class="card" style="flex:1; min-width:140px; padding:10px; gap:4px;">
+          <span style="font-size:0.8rem; color:var(--muted);">Saved Orders</span>
+          <strong id="statOrders" style="font-size:1.3rem;">0</strong>
+        </div>
+        <div class="card" style="flex:1; min-width:140px; padding:10px; gap:4px;">
+          <span style="font-size:0.8rem; color:var(--muted);">Estimated Profit</span>
+          <strong id="statProfit" style="font-size:1.3rem; color:var(--ok);">₹0</strong>
+        </div>
+      </div>
+
+      <!-- Add Product Form -->
+      <form id="addProductForm" style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:16px;">
+        <h4 style="margin:0 0 10px;">नया प्रोडक्ट जोड़ें (Add Product)</h4>
+        <div class="row">
+          <div class="field">
+            <label>प्रोडक्ट का नाम *</label>
+            <input type="text" id="pName" required placeholder="e.g. ESP32 Dev Board" />
+          </div>
+          <div class="field">
+            <label>कैटेगरी *</label>
+            <select id="pCat">
+              <option value="DIY Kits">DIY Kits</option>
+              <option value="Sensors">Sensors</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Cables & Power">Cables &amp; Power</option>
+              <option value="Audio">Audio</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>आपकी खरीद क़ीमत (Cost ₹) *</label>
+            <input type="number" id="pCost" required min="0" placeholder="e.g. 100" />
+          </div>
+          <div class="field">
+            <label>बेचने की क़ीमत (Sell ₹) *</label>
+            <input type="number" id="pSell" required min="0" placeholder="e.g. 150" />
+          </div>
+          <div class="field">
+            <label>MRP ₹ (Optional)</label>
+            <input type="number" id="pMrp" min="0" placeholder="e.g. 249" />
+          </div>
+        </div>
+        <div class="field">
+          <label>इमेज लिंक (Image URL)</label>
+          <input type="url" id="pImg" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>विवरण (Description)</label>
+          <textarea id="pDesc" rows="2" placeholder="प्रोडक्ट की जानकारी लिखें"></textarea>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span id="profitPreview" style="font-weight:700; color:var(--ok); font-size:0.9rem;">Margin: ₹0 / item</span>
+          <button type="submit" class="btn" style="width:auto; padding:10px 20px;">Save Product</button>
+        </div>
+      </form>
+
+      <!-- Inventory Table -->
+      <h4 style="margin:0 0 8px;">मौजूदा प्रोडक्ट्स (Inventory &amp; Margin)</h4>
+      <div style="overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Cost</th>
+              <th>Sell</th>
+              <th>Profit</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductRows"></tbody>
+        </table>
+      </div>
+
+      <!-- Recent Orders Log -->
+      <h4 style="margin:0 0 8px;">हाल के ऑर्डर (Local Order Log)</h4>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrderRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+    <script>
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlbwend";
+    const ADMIN_SECRET = "saiyad kadir 291211";
+    const PRODUCTS_KEY = "eb_products_v1";
+    const ORDERS_KEY = "eb_orders_v1";
+    const CART_KEY = "eb_cart_v1";
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        name: "ESP32 WiFi + Bluetooth Dev Board",
+        category: "DIY Kits",
+        cost: 260,
+        sell: 399,
+        mrp: 599,
+        img: "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=600&q=60",
+        desc: "Dual-core microcontroller with built-in WiFi & Bluetooth — IoT और रोबोटिक्स प्रोजेक्ट्स के लिए बेस्ट।"
+      },
+      {
+        id: "p2",
+        name: "HC-SR04 Ultrasonic Distance Sensor",
+        category: "Sensors",
+        cost: 45,
+        sell: 89,
+        mrp: 149,
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60",
+        desc: "Arduino और ESP32 के साथ दूरी नापने वाला सटीक सेंसर।"
+      },
+      {
+        id: "p3",
+        name: "Fast Charging Type-C Cable (1.5m)",
+        category: "Cables & Power",
+        cost: 60,
+        sell: 129,
+        mrp: 249,
+        img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=60",
+        desc: "मज़बूत ब्रेडेड केबल, फ़ास्ट चार्जिंग और डेटा ट्रांसफ़र सपोर्ट के साथ।"
+      },
+      {
+        id: "p4",
+        name: "Wired Bass Earphones (3.5mm)",
+        category: "Audio",
+        cost: 90,
+        sell: 169,
+        mrp: 299,
+        img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=60",
+        desc: "क्लियर साउंड, माइक और डीप बास के साथ डेली यूज़ ईयरफ़ोन।"
+      }
+    ];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    let products = loadJSON(PRODUCTS_KEY, DEFAULT_PRODUCTS);
+    let orders = loadJSON(ORDERS_KEY, []);
+    let cart = loadJSON(CART_KEY, []);
+    let activeCategory = "All";
+    let currentModalProductId = null;
+
+    const productGrid = document.getElementById("productGrid");
+    const categoryBar = document.getElementById("categoryBar");
+    const searchInput = document.getElementById("searchInput");
+    const cartCount = document.getElementById("cartCount");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const orderStatus = document.getElementById("orderStatus");
+
+    function getCategories() {
+      const set = new Set(["All"]);
+      products.forEach(p => set.add(p.category));
+      return Array.from(set);
+    }
+
+    function renderCategories() {
+      const cats = getCategories();
+      categoryBar.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        };
+        categoryBar.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:30px;">कोई प्रोडक्ट नहीं मिला।</p>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <img src="${p.img || 'https://via.placeholder.com/400x260?text=Electro+Bazar'}" alt="${p.name}" onclick="openProductModal('${p.id}')" />
+            <div class="title" onclick="openProductModal('${p.id}')" style="margin-top:8px;">${p.name}</div>
+            <div style="font-size:0.78rem; color:#64748b; margin:2px 0 6px;">${p.category}</div>
+            <div class="price-row">
+              <span class="price">₹${p.sell}</span>
+              ${p.mrp && p.mrp > p.sell ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+            </div>
+          </div>
+          <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+        </article>
+      `).join("");
+    }
+
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentModalProductId = id;
+      document.getElementById("pmTitle").textContent = p.name;
+      document.getElementById("pmImg").src = p.img || "https://via.placeholder.com/400x260?text=Electro+Bazar";
+      document.getElementById("pmDesc").textContent = p.desc || "Quality checked electronics product.";
+      document.getElementById("pmPrice").textContent = "₹" + p.sell;
+      document.getElementById("pmMrp").textContent = p.mrp && p.mrp > p.sell ? "₹" + p.mrp : "";
+      document.getElementById("pmCat").textContent = p.category;
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    document.getElementById("closeProductModal").onclick = () => {
+      document.getElementById("productModal").classList.remove("open");
+    };
+    document.getElementById("pmAddBtn").onclick = () => {
+      if (currentModalProductId) addToCart(currentModalProductId);
+      document.getElementById("productModal").classList.remove("open");
+    };
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveJSON(CART_KEY, cart);
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveJSON(CART_KEY, cart);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((s, x) => s + x.qty, 0);
+      cartCount.textContent = totalItems;
+
+      if (!cart.length) {
+        cartItemsEl.innerHTML = `<p style="color:#64748b; text-align:center;">आपका कार्ट खाली है।</p>`;
+        cartTotalEl.textContent = "₹0";
+        return;
+      }
+
+      let total = 0;
+      cartItemsEl.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return "";
+        const lineTotal = p.sell * item.qty;
+        total += lineTotal;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #e2e8f0; gap:8px;">
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:0.9rem;">${p.name}</div>
+              <div style="font-size:0.8rem; color:#64748b;">₹${p.sell} × ${item.qty} = ₹${lineTotal}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="btn secondary" style="width:28px; padding:4px;" onclick="changeQty('${p.id}', -1)">-</button>
+              <strong>${item.qty}</strong>
+              <button type="button" class="btn secondary" style="width:28px; padding:4px;" onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      cartTotalEl.textContent = "₹" + total;
+    }
+
+    document.getElementById("openCartBtn").onclick = () => {
+      orderStatus.textContent = "";
+      cartDrawer.classList.add("open");
+    };
+    document.getElementById("closeCartBtn").onclick = () => {
+      cartDrawer.classList.remove("open");
+    };
+    searchInput.addEventListener("input", renderProducts);
+    document.getElementById("brandLogo").onclick = () => {
+      activeCategory = "All";
+      searchInput.value = "";
+      renderCategories();
+      renderProducts();
+    };
+
+    // Formspree Checkout Submission
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cart.length) {
+        orderStatus.style.color = "#dc2626";
+        orderStatus.textContent = "पहले कार्ट में कोई प्रोडक्ट जोड़ें।";
+        return;
+      }
+
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const custPin = document.getElementById("custPin").value.trim();
+      const custAddress = document.getElementById("custAddress").value.trim();
+      const custNote = document.getElementById("custNote").value.trim();
+
+      let total = 0;
+      let profit = 0;
+      const summaryLines = [];
+
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return;
+        const lineSell = p.sell * item.qty;
+        const lineProfit = (p.sell - p.cost) * item.qty;
+        total += lineSell;
+        profit += lineProfit;
+        summaryLines.push(`${p.name} (x${item.qty}) = ₹${lineSell}`);
+      });
+
+      const payload = {
+        store: "Electro Bazar",
+        customer_name: custName,
+        phone: custPhone,
+        pincode: custPin,
+        address: custAddress,
+        note: custNote || "N/A",
+        items: summaryLines.join(" | "),
+        total_amount: "₹" + total,
+        order_date: new Date().toLocaleString("en-IN")
+      };
+
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "ऑर्डर भेजा जा रहा है...";
+      orderStatus.style.color = "#1d4ed8";
+      orderStatus.textContent = "कृपया प्रतीक्षा करें...";
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          orders.unshift({
+            date: new Date().toLocaleDateString("en-IN"),
+            customer: custName,
+            phone: custPhone,
+            items: summaryLines.join(", "),
+            total,
+            profit
+          });
+          saveJSON(ORDERS_KEY, orders);
+
+          cart = [];
+          saveJSON(CART_KEY, cart);
+          updateCartUI();
+          e.target.reset();
+
+          orderStatus.style.color = "#15803d";
+          orderStatus.textContent = "✅ ऑर्डर सफलतापूर्वक मिल गया! जल्द ही संपर्क किया जाएगा।";
+        } else {
+          throw new Error("Formspree error");
+        }
+      } catch (err) {
+        orderStatus.style.color = "#dc2626";
+        orderStatus.textContent = "ऑर्डर भेजने में दिक्कत आई। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें।";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Place Order (Cash / Confirm via Email)";
+      }
+    });
+          // Hidden Admin Lock (Trigger: footer dot '•', Code: saiyad kadir 291211)
+    const authModal = document.getElementById("authModal");
+    const adminModal = document.getElementById("adminModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const authMsg = document.getElementById("authMsg");
+
+    document.getElementById("secretTrigger").onclick = () => {
+      adminPassInput.value = "";
+      authMsg.textContent = "";
+      authModal.classList.add("open");
+      setTimeout(() => adminPassInput.focus(), 50);
+    };
+
+    document.getElementById("closeAuthBtn").onclick = () => {
+      authModal.classList.remove("open");
+    };
+
+    function verifyAdminLogin() {
+      const entered = adminPassInput.value.trim().toLowerCase();
+      if (entered === ADMIN_SECRET.toLowerCase()) {
+        authModal.classList.remove("open");
+        renderAdminDashboard();
+        adminModal.classList.add("open");
+      } else {
+        authMsg.textContent = "गलत कोड।";
+      }
+    }
+
+    document.getElementById("adminLoginBtn").onclick = verifyAdminLogin;
+    adminPassInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyAdminLogin();
+      }
+    });
+
+    document.getElementById("closeAdminBtn").onclick = () => {
+      adminModal.classList.remove("open");
+    };
+
+    // Profit Preview while adding product
+    const pCostEl = document.getElementById("pCost");
+    const pSellEl = document.getElementById("pSell");
+    const profitPreview = document.getElementById("profitPreview");
+
+    function updateProfitPreview() {
+      const cost = Number(pCostEl.value || 0);
+      const sell = Number(pSellEl.value || 0);
+      const margin = sell - cost;
+      profitPreview.textContent = `Margin: ₹${margin} / item`;
+      profitPreview.style.color = margin >= 0 ? "#15803d" : "#dc2626";
+    }
+    pCostEl.addEventListener("input", updateProfitPreview);
+    pSellEl.addEventListener("input", updateProfitPreview);
+
+    // Add Product
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCat").value;
+      const cost = Number(document.getElementById("pCost").value || 0);
+      const sell = Number(document.getElementById("pSell").value || 0);
+      const mrp = Number(document.getElementById("pMrp").value || 0);
+      const img = document.getElementById("pImg").value.trim();
+      const desc = document.getElementById("pDesc").value.trim();
+
+      if (!name) return;
+
+      products.unshift({
+        id: "p_" + Date.now(),
+        name,
+        category,
+        cost,
+        sell,
+        mrp,
+        img,
+        desc
+      });
+      saveJSON(PRODUCTS_KEY, products);
+
+      e.target.reset();
+      updateProfitPreview();
+      renderCategories();
+      renderProducts();
+      renderAdminDashboard();
+    });
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveJSON(PRODUCTS_KEY, products);
+      cart = cart.filter(c => c.id !== id);
+      saveJSON(CART_KEY, cart);
+      updateCartUI();
+      renderCategories();
+      renderProducts();
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const totalProfit = orders.reduce((s, o) => s + Number(o.profit || 0), 0);
+      document.getElementById("statProducts").textContent = products.length;
+      document.getElementById("statOrders").textContent = orders.length;
+      document.getElementById("statProfit").textContent = "₹" + totalProfit;
+
+      const prodRows = document.getElementById("adminProductRows");
+      prodRows.innerHTML = products.map(p => {
+        const profit = Number(p.sell) - Number(p.cost);
+        return `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.category}</td>
+            <td>₹${p.cost}</td>
+            <td>₹${p.sell}</td>
+            <td style="color:${profit >= 0 ? '#15803d' : '#dc2626'}; font-weight:700;">₹${profit}</td>
+            <td><button class="btn danger" style="width:auto; padding:5px 10px;" onclick="deleteProduct('${p.id}')">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      const orderRows = document.getElementById("adminOrderRows");
+      if (!orders.length) {
+        orderRows.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">अभी कोई ऑर्डर सेव नहीं है।</td></tr>`;
+      } else {
+        orderRows.innerHTML = orders.map(o => `
+          <tr>
+            <td>${o.date}</td>
+            <td>${o.customer}</td>
+            <td>${o.phone}</td>
+            <td>${o.items}</td>
+            <td>₹${o.total}</td>
+            <td style="color:#15803d; font-weight:700;">₹${o.profit}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // Initial Render
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
