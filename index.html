@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electro Bazar — Electronics & DIY Kits</title>
+  <title>Project Maker &amp; Kart — DIY Kits, Electronics &amp; Lifestyle</title>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
       --brand: #1d4ed8;
       --brand-dark: #1e3a8a;
       --accent: #f97316;
+      --accent-dark: #ea580c;
+      --wa: #16a34a;
       --ok: #15803d;
       --danger: #dc2626;
       --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
     * { box-sizing: border-box; }
     body {
@@ -23,312 +27,157 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     }
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .logo { font-size: 1.18rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .logo span { color: var(--accent); }
-    .search-wrap { flex: 1; min-width: 180px; }
+    .search-wrap { flex: 1; min-width: 170px; }
     .search-wrap input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.92rem;
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.96); font-size: 0.92rem; outline: none;
     }
     .cart-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff; border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 16px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
+      display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px;
+      background: #fff; border-bottom: 1px solid var(--border); scrollbar-width: none;
     }
+    .cats::-webkit-scrollbar { display: none; }
     .cat-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--ink);
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--ink); font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; white-space: nowrap;
     }
-    .cat-btn.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
+    .cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
     .hero {
-      margin: 16px;
-      padding: 24px;
-      border-radius: 14px;
-      background: linear-gradient(120deg, #1e3a8a, #2563eb);
-      color: #fff;
+      margin: 16px; padding: 24px 20px; border-radius: 16px;
+      background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: #fff; box-shadow: 0 10px 26px rgba(30, 58, 138, 0.22);
     }
-    .hero h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .hero h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 0.94rem; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .hero-note {
-      margin-top: 10px;
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.16); padding: 6px 11px;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 600;
     }
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      padding: 0 16px 32px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px; padding: 0 16px 34px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow);
     }
-    .card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #f1f5f9;
-      cursor: pointer;
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .img-wrap { position: relative; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+    .card img { width: 100%; height: 160px; object-fit: cover; display: block; cursor: pointer; }
+    .cat-tag {
+      position: absolute; top: 8px; left: 8px; background: rgba(15, 23, 42, 0.78);
+      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
     }
-    .title { font-weight: 700; font-size: 0.98rem; cursor: pointer; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--brand-dark); }
+    .title { font-weight: 700; font-size: 0.98rem; line-height: 1.3; cursor: pointer; margin-top: 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); }
     .mrp { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
-    .discount-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ok);
-      background: #dcfce7;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .btn-group { display: flex; gap: 6px; }
+    .discount-tag { font-size: 0.72rem; font-weight: 700; color: var(--ok); background: #dcfce7; padding: 2px 7px; border-radius: 5px; }
+    .btn-group { display: flex; gap: 7px; }
     .btn {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: var(--brand);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.88rem;
+      width: 100%; padding: 10px; border: none; border-radius: 9px;
+      background: var(--brand); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
     .btn.buy-now { background: var(--accent); }
+    .btn.wa { background: var(--wa); }
     .btn.secondary { background: #334155; }
     .btn.danger { background: var(--danger); }
     .btn.ok { background: var(--ok); }
     .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f8fafc;
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 9px; overflow: hidden; background: #f8fafc;
     }
     .qty-box button {
-      border: none;
-      background: #e2e8f0;
-      color: var(--ink);
-      width: 34px;
-      height: 36px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: #e2e8f0; color: var(--ink);
+      width: 34px; height: 36px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
-    .qty-box span {
-      padding: 0 14px;
-      font-weight: 700;
-      min-width: 38px;
-      text-align: center;
-    }
+    .qty-box span { padding: 0 14px; font-weight: 700; min-width: 38px; text-align: center; }
     .drawer, .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 14px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px;
     }
     .drawer.open, .modal.open { display: flex; }
     .panel {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 14px;
-      padding: 18px;
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; padding: 18px;
     }
     .panel.wide { max-width: 920px; }
-    .zoom-hint {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
-    /* Fullscreen Image Lightbox & Zoom */
-    #imageZoomModal {
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.94);
-      flex-direction: column;
-      padding: 10px;
-    }
-    .zoom-toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-      z-index: 102;
-    }
-    .zoom-toolbar button {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 8px;
-      background: #334155;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .zoom-hint { text-align: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    #imageZoomModal { z-index: 100; background: rgba(0, 0, 0, 0.94); flex-direction: column; padding: 10px; }
+    .zoom-toolbar { display: flex; gap: 10px; margin-bottom: 10px; }
+    .zoom-toolbar button { padding: 8px 15px; border: none; border-radius: 8px; background: #334155; color: #fff; font-weight: 700; cursor: pointer; }
     .zoom-toolbar button.close-z { background: var(--danger); }
-    .zoom-stage {
-      width: 100%;
-      height: 78vh;
-      overflow: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .zoom-stage img {
-      max-width: 95%;
-      max-height: 95%;
-      object-fit: contain;
-      transition: transform 0.2s ease;
-      transform-origin: center center;
-      border-radius: 6px;
-    }
+    .zoom-stage { width: 100%; height: 78vh; overflow: auto; display: flex; align-items: center; justify-content: center; }
+    .zoom-stage img { max-width: 95%; max-height: 95%; object-fit: contain; transition: transform 0.2s ease; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .field { flex: 1; min-width: 160px; margin-bottom: 10px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #dcfce7; color: var(--ok); }
-    .alert-box {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin: 10px 0;
-    }
-    .alert-warn {
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-    .alert-ok {
-      background: #f0fdf4;
-      color: var(--ok);
-      border: 1px solid #bbf7d0;
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat-card {
-      background: #f1f5f9;
-      padding: 10px;
-      border-radius: 10px;
-      text-align: center;
-    }
-    .stat-card strong { display: block; font-size: 1.2rem; color: var(--brand-dark); }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #dcfce7; color: var(--ok); }
+    .alert-box { padding: 10px 12px; border-radius: 9px; font-size: 0.85rem; font-weight: 600; margin: 10px 0; }
+    .alert-warn { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .alert-ok { background: #f0fdf4; color: var(--ok); border: 1px solid #bbf7d0; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: #f1f5f9; padding: 12px; border-radius: 10px; text-align: center; }
+    .stat-card strong { display: block; font-size: 1.25rem; color: var(--brand-dark); }
     footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
+      text-align: center; padding: 22px 16px; color: var(--muted); font-size: 0.85rem;
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      border-top: 1px solid var(--border); background: #fff;
     }
-    .secret-dot {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
+    .secret-dot { border: none; background: transparent; color: #cbd5e1; font-size: 0.9rem; cursor: pointer; padding: 2px 6px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo" id="brandLogo">Electro <span>Bazar</span></div>
+    <div class="logo" id="brandLogo">Project Maker &amp; <span>Kart</span></div>
     <div class="search-wrap">
-      <input id="searchInput" type="search" placeholder="Earphones, cables, sensors, kits खोजें..." />
+      <input id="searchInput" type="search" placeholder="DIY Kits, sensors, headphones, shoes खोजें..." />
     </div>
-    <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+    <button class="cart-btn" id="openCartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
   </header>
 
   <nav class="cats" id="categoryBar"></nav>
 
   <section class="hero">
-    <h1>Electro Bazar</h1>
-    <p>Tested electronics, accessories &amp; DIY parts — सीधा आपके पते पर ऑर्डर करें।</p>
-    <div class="hero-note">💡 DIY Kits के लिए न्यूनतम ऑर्डर ₹250 है। बाकी सभी कैटेगरी में कोई न्यूनतम सीमा नहीं।</div>
+    <h1>Project Maker &amp; Kart</h1>
+    <p>DIY किट्स, यूनिक सेंसर्स, इलेक्ट्रॉनिक्स, कॉम्बो पैक्स, हेडफ़ोन्स और फुटवियर — सीधा आपके पते पर तेज़ डिलीवरी।</p>
+    <div class="hero-badges">
+      <span class="hero-note">✅ Tested Products</span>
+      <span class="hero-note">💡 DIY Kits न्यूनतम ऑर्डर ₹250</span>
+      <span class="hero-note">🚚 Fast Dispatch Across India</span>
+    </div>
   </section>
 
   <main class="grid" id="productGrid"></main>
 
   <footer>
-    <span>© Electro Bazar — Fast Dispatch Across India</span>
-    <button class="secret-dot" id="secretTrigger" title="v1.0">•</button>
+    <span>© Project Maker &amp; Kart — Fast Dispatch Across India</span>
+    <button class="secret-dot" id="secretTrigger" title="v2.0">•</button>
   </footer>
 
   <!-- Product Detail Modal -->
@@ -338,7 +187,7 @@
         <h3 id="pmTitle" style="margin:0;">Product Details</h3>
         <button class="btn secondary" style="width:auto; padding:6px 12px;" id="closeProductModal">✕</button>
       </div>
-      <img id="pmImg" src="" alt="" style="width:100%; height:220px; object-fit:contain; border-radius:8px; background:#f1f5f9; margin-bottom:8px; cursor:zoom-in;" title="ज़ूम करने के लिए क्लिक करें" />
+      <img id="pmImg" src="" alt="" style="width:100%; height:230px; object-fit:contain; border-radius:10px; background:#f8fafc; margin-bottom:8px; cursor:zoom-in; border:1px solid var(--border);" />
       <div class="zoom-hint">🔍 पूरी फोटो ज़ूम करके देखने के लिए इमेज पर क्लिक करें</div>
       <p id="pmDesc" style="color:#334155; font-size:0.93rem; line-height:1.5; margin:0 0 12px;"></p>
       <div class="price-row" style="margin-bottom:14px;">
@@ -349,7 +198,7 @@
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
         <span style="font-size:0.9rem; font-weight:700;">मात्रा (Quantity):</span>
         <div class="qty-box">
-          <button type="button" id="pmQtyMinus">-</button>
+          <button type="button" id="pmQtyMinus">−</button>
           <span id="pmQtyVal">1</span>
           <button type="button" id="pmQtyPlus">+</button>
         </div>
@@ -373,8 +222,7 @@
       <img id="zoomedImg" src="" alt="Full View" />
     </div>
   </div>
-
-  <!-- Cart Drawer & Checkout Form -->
+    <!-- Cart Drawer & Checkout Form -->
   <div class="drawer" id="cartDrawer">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -383,7 +231,7 @@
       </div>
       <div id="cartItems" style="margin-bottom:12px;"></div>
       <div id="minOrderWarning"></div>
-      <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800; padding:10px 0; border-top:2px solid var(--border); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:1.12rem; font-weight:800; padding:10px 0; border-top:2px solid var(--border); margin-bottom:12px;">
         <span>कुल राशि (Total):</span>
         <span id="cartTotal">₹0</span>
       </div>
@@ -411,9 +259,12 @@
         </div>
         <div class="field">
           <label>नोट (Optional)</label>
-          <input type="text" id="custNote" placeholder="कोई ख़ास निर्देश?" />
+          <input type="text" id="custNote" placeholder="कोई ख़ास निर्देश या साइज़?" />
         </div>
-        <button type="submit" class="btn ok" id="placeOrderBtn">Place Order (Cash / Confirm via Email)</button>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="submit" class="btn ok" id="placeOrderBtn">Place Order (Cash / Confirm via Email)</button>
+          <button type="button" class="btn wa" id="whatsappOrderBtn">💬 Order on WhatsApp</button>
+        </div>
         <p id="orderStatus" style="margin:8px 0 0; font-size:0.88rem; font-weight:700; text-align:center;"></p>
       </form>
     </div>
@@ -439,7 +290,7 @@
   <div class="modal" id="adminModal">
     <div class="panel wide">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">Electro Bazar — Admin Panel</h3>
+        <h3 style="margin:0;">Project Maker &amp; Kart — Admin Panel</h3>
         <button class="btn secondary" style="width:auto; padding:6px 12px;" id="closeAdminBtn">Close</button>
       </div>
 
@@ -454,22 +305,23 @@
         <div class="row">
           <div class="field">
             <label>प्रोडक्ट का नाम *</label>
-            <input type="text" id="pName" required placeholder="e.g. DC Motor" />
+            <input type="text" id="pName" required placeholder="e.g. DC Motor / Headphones" />
           </div>
           <div class="field">
             <label>कैटेगरी *</label>
             <select id="pCat" required>
               <option value="DIY Kits">DIY Kits</option>
-              <option value="Sensors">Sensors</option>
-              <option value="Cables & Power">Cables & Power</option>
-              <option value="Audio">Audio</option>
-              <option value="Accessories">Accessories</option>
+              <option value="Sensors & Modules">Sensors &amp; Modules</option>
+              <option value="Electronics & Audio">Electronics &amp; Audio</option>
+              <option value="Cables & Power">Cables &amp; Power</option>
+              <option value="Combo Packs">Combo Packs</option>
+              <option value="Footwear & Lifestyle">Footwear &amp; Lifestyle</option>
             </select>
           </div>
         </div>
         <div class="row">
           <div class="field">
-            <label>आपकी खरीद क़ीमत (Cost ₹) *</label>
+            <label>खरीद क़ीमत (Cost ₹) *</label>
             <input type="number" id="pCost" required min="0" placeholder="e.g. 100" />
           </div>
           <div class="field">
@@ -499,14 +351,7 @@
       <div style="overflow-x:auto; margin-bottom:16px;">
         <table>
           <thead>
-            <tr>
-              <th>Product</th>
-              <th>Category</th>
-              <th>Cost</th>
-              <th>Sell</th>
-              <th>Profit</th>
-              <th>Action</th>
-            </tr>
+            <tr><th>Product</th><th>Category</th><th>Cost</th><th>Sell</th><th>Profit</th><th>Action</th></tr>
           </thead>
           <tbody id="adminProductRows"></tbody>
         </table>
@@ -516,14 +361,7 @@
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr>
-              <th>Date</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>Items</th>
-              <th>Total</th>
-              <th>Profit</th>
-            </tr>
+            <tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Profit</th></tr>
           </thead>
           <tbody id="adminOrderRows"></tbody>
         </table>
@@ -531,67 +369,47 @@
     </div>
   </div>
     <script>
+    const STORE_NAME = "Project Maker & Kart";
+    const WHATSAPP_NUMBER = "919106787286";
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlbwend";
     const ADMIN_SECRET = "saiyad kadir 291211";
-    const PRODUCTS_KEY = "eb_products_v1";
-    const ORDERS_KEY = "eb_orders_v1";
-    const CART_KEY = "eb_cart_v1";
-    const DIY_MIN_ORDER = 250; // DIY Kits के लिए ₹250 की न्यूनतम सीमा
+    const PRODUCTS_KEY = "pmk_products_v1";
+    const ORDERS_KEY = "pmk_orders_v1";
+    const CART_KEY = "pmk_cart_v1";
+    const DIY_MIN_ORDER = 250;
 
     const DEFAULT_PRODUCTS = [
       {
-        id: "p1",
-        name: "ESP32 WiFi + Bluetooth Dev Board",
-        category: "DIY Kits",
-        cost: 260,
-        sell: 399,
-        mrp: 599,
+        id: "p1", name: "ESP32 WiFi + Bluetooth Dev Board", category: "DIY Kits",
+        cost: 260, sell: 399, mrp: 599,
         img: "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=600&q=60",
         desc: "Dual-core microcontroller with built-in WiFi & Bluetooth — IoT और रोबोटिक्स प्रोजेक्ट्स के लिए बेस्ट।"
       },
       {
-        id: "p2",
-        name: "HC-SR04 Ultrasonic Distance Sensor",
-        category: "Sensors",
-        cost: 45,
-        sell: 89,
-        mrp: 149,
+        id: "p2", name: "HC-SR04 Ultrasonic Distance Sensor", category: "Sensors & Modules",
+        cost: 45, sell: 89, mrp: 149,
         img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60",
         desc: "Arduino और ESP32 के साथ दूरी नापने वाला सटीक सेंसर।"
       },
       {
-        id: "p3",
-        name: "Fast Charging Type-C Cable (1.5m)",
-        category: "Cables & Power",
-        cost: 60,
-        sell: 129,
-        mrp: 249,
+        id: "p3", name: "Fast Charging Type-C Cable (1.5m)", category: "Cables & Power",
+        cost: 60, sell: 129, mrp: 249,
         img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=60",
         desc: "मज़बूत ब्रेडेड केबल, फ़ास्ट चार्जिंग और डेटा ट्रांसफ़र सपोर्ट के साथ।"
       },
       {
-        id: "p4",
-        name: "Wired Bass Earphones (3.5mm)",
-        category: "Audio",
-        cost: 90,
-        sell: 169,
-        mrp: 299,
+        id: "p4", name: "Wired Bass Earphones (3.5mm)", category: "Electronics & Audio",
+        cost: 90, sell: 169, mrp: 299,
         img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=60",
         desc: "क्लियर साउंड, माइक और डीप बास के साथ डेली यूज़ ईयरफ़ोन।"
       }
     ];
 
     function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
     }
-    function saveJSON(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
+    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
     let products = loadJSON(PRODUCTS_KEY, DEFAULT_PRODUCTS);
     let orders = loadJSON(ORDERS_KEY, []);
@@ -610,6 +428,7 @@
     const cartTotalEl = document.getElementById("cartTotal");
     const minOrderWarning = document.getElementById("minOrderWarning");
     const placeOrderBtn = document.getElementById("placeOrderBtn");
+    const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
     const orderStatus = document.getElementById("orderStatus");
 
     function getCategories() {
@@ -625,11 +444,7 @@
         const btn = document.createElement("button");
         btn.className = "cat-btn" + (activeCategory === cat ? " active" : "");
         btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          renderCategories();
-          renderProducts();
-        };
+        btn.onclick = () => { activeCategory = cat; renderCategories(); renderProducts(); };
         categoryBar.appendChild(btn);
       });
     }
@@ -649,12 +464,15 @@
 
       productGrid.innerHTML = filtered.map(p => {
         const disc = (p.mrp && p.mrp > p.sell) ? Math.round(((p.mrp - p.sell) / p.mrp) * 100) : 0;
+        const imgUrl = p.img || "https://via.placeholder.com/400x260?text=Project+Maker+%26+Kart";
         return `
           <article class="card">
             <div>
-              <img src="${p.img || 'https://via.placeholder.com/400x260?text=Electro+Bazar'}" alt="${p.name}" onclick="openProductModal('${p.id}')" />
-              <div class="title" onclick="openProductModal('${p.id}')" style="margin-top:8px;">${p.name}</div>
-              <div style="font-size:0.78rem; color:#64748b; margin:2px 0 6px;">${p.category}</div>
+              <div class="img-wrap">
+                <span class="cat-tag">${p.category}</span>
+                <img src="${imgUrl}" alt="${p.name}" loading="lazy" onclick="openProductModal('${p.id}')" />
+              </div>
+              <div class="title" onclick="openProductModal('${p.id}')">${p.name}</div>
               <div class="price-row">
                 <span class="price">₹${p.sell}</span>
                 ${p.mrp && p.mrp > p.sell ? `<span class="mrp">₹${p.mrp}</span>` : ""}
@@ -677,72 +495,31 @@
       modalQty = 1;
       document.getElementById("pmQtyVal").textContent = modalQty;
       document.getElementById("pmTitle").textContent = p.name;
-      const pmImg = document.getElementById("pmImg");
-      pmImg.src = p.img || "https://via.placeholder.com/400x260?text=Electro+Bazar";
-      document.getElementById("pmDesc").textContent = p.desc || "Quality checked electronics product.";
+      document.getElementById("pmImg").src = p.img || "https://via.placeholder.com/400x260?text=Project+Maker+%26+Kart";
+      document.getElementById("pmDesc").textContent = p.desc || "Quality checked product from Project Maker & Kart.";
       document.getElementById("pmPrice").textContent = "₹" + p.sell;
       document.getElementById("pmMrp").textContent = p.mrp && p.mrp > p.sell ? "₹" + p.mrp : "";
       document.getElementById("pmCat").textContent = p.category;
       document.getElementById("productModal").classList.add("open");
     }
 
-    document.getElementById("pmQtyMinus").onclick = () => {
-      if (modalQty > 1) {
-        modalQty--;
-        document.getElementById("pmQtyVal").textContent = modalQty;
-      }
-    };
-    document.getElementById("pmQtyPlus").onclick = () => {
-      modalQty++;
-      document.getElementById("pmQtyVal").textContent = modalQty;
-    };
+    document.getElementById("pmQtyMinus").onclick = () => { if (modalQty > 1) { modalQty--; document.getElementById("pmQtyVal").textContent = modalQty; } };
+    document.getElementById("pmQtyPlus").onclick = () => { modalQty++; document.getElementById("pmQtyVal").textContent = modalQty; };
+    document.getElementById("closeProductModal").onclick = () => document.getElementById("productModal").classList.remove("open");
+    document.getElementById("pmAddBtn").onclick = () => { if (currentModalProductId) addToCart(currentModalProductId, modalQty); document.getElementById("productModal").classList.remove("open"); };
+    document.getElementById("pmBuyNowBtn").onclick = () => { if (currentModalProductId) buyNow(currentModalProductId, modalQty); document.getElementById("productModal").classList.remove("open"); };
 
-    document.getElementById("closeProductModal").onclick = () => {
-      document.getElementById("productModal").classList.remove("open");
-    };
-    document.getElementById("pmAddBtn").onclick = () => {
-      if (currentModalProductId) addToCart(currentModalProductId, modalQty);
-      document.getElementById("productModal").classList.remove("open");
-    };
-    document.getElementById("pmBuyNowBtn").onclick = () => {
-      if (currentModalProductId) buyNow(currentModalProductId, modalQty);
-      document.getElementById("productModal").classList.remove("open");
-    };
-
-    // Fullscreen Image Zoom Lightbox Controls
     const imageZoomModal = document.getElementById("imageZoomModal");
     const zoomedImg = document.getElementById("zoomedImg");
-
     function applyZoom() {
       zoomedImg.style.transform = `scale(${currentZoom})`;
       document.getElementById("zoomResetBtn").textContent = Math.round(currentZoom * 100) + "%";
     }
-
-    document.getElementById("pmImg").onclick = () => {
-      zoomedImg.src = document.getElementById("pmImg").src;
-      currentZoom = 1;
-      applyZoom();
-      imageZoomModal.classList.add("open");
-    };
-    document.getElementById("zoomInBtn").onclick = () => {
-      if (currentZoom < 4) {
-        currentZoom += 0.5;
-        applyZoom();
-      }
-    };
-    document.getElementById("zoomOutBtn").onclick = () => {
-      if (currentZoom > 0.5) {
-        currentZoom -= 0.5;
-        applyZoom();
-      }
-    };
-    document.getElementById("zoomResetBtn").onclick = () => {
-      currentZoom = 1;
-      applyZoom();
-    };
-    document.getElementById("closeZoomBtn").onclick = () => {
-      imageZoomModal.classList.remove("open");
-    };
+    document.getElementById("pmImg").onclick = () => { zoomedImg.src = document.getElementById("pmImg").src; currentZoom = 1; applyZoom(); imageZoomModal.classList.add("open"); };
+    document.getElementById("zoomInBtn").onclick = () => { if (currentZoom < 4) { currentZoom += 0.5; applyZoom(); } };
+    document.getElementById("zoomOutBtn").onclick = () => { if (currentZoom > 0.5) { currentZoom -= 0.5; applyZoom(); } };
+    document.getElementById("zoomResetBtn").onclick = () => { currentZoom = 1; applyZoom(); };
+    document.getElementById("closeZoomBtn").onclick = () => imageZoomModal.classList.remove("open");
 
     function addToCart(id, qtyToAdd = 1) {
       const existing = cart.find(item => item.id === id);
@@ -751,13 +528,7 @@
       saveJSON(CART_KEY, cart);
       updateCartUI();
     }
-
-    function buyNow(id, qtyToAdd = 1) {
-      addToCart(id, qtyToAdd);
-      orderStatus.textContent = "";
-      cartDrawer.classList.add("open");
-    }
-
+    function buyNow(id, qtyToAdd = 1) { addToCart(id, qtyToAdd); orderStatus.textContent = ""; cartDrawer.classList.add("open"); }
     function changeQty(id, delta) {
       const item = cart.find(x => x.id === id);
       if (!item) return;
@@ -768,210 +539,142 @@
     }
 
     function getCartStats() {
-      let total = 0;
-      let hasDIY = false;
-      let diyTotal = 0;
+      let total = 0, hasDIY = false;
       cart.forEach(item => {
         const p = products.find(x => x.id === item.id);
         if (!p) return;
-        const lineTotal = p.sell * item.qty;
-        total += lineTotal;
-        if (p.category === "DIY Kits") {
-          hasDIY = true;
-          diyTotal += lineTotal;
-        }
+        total += p.sell * item.qty;
+        if (p.category === "DIY Kits") hasDIY = true;
       });
-      return { total, hasDIY, diyTotal };
+      return { total, hasDIY };
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((s, x) => s + x.qty, 0);
-      cartCount.textContent = totalItems;
-
+      cartCount.textContent = cart.reduce((s, x) => s + x.qty, 0);
       if (!cart.length) {
         cartItemsEl.innerHTML = `<p style="color:#64748b; text-align:center;">आपका कार्ट खाली है।</p>`;
         cartTotalEl.textContent = "₹0";
         minOrderWarning.innerHTML = "";
-        placeOrderBtn.disabled = false;
+        placeOrderBtn.disabled = false; placeOrderBtn.style.opacity = "1";
         return;
       }
-
       const { total, hasDIY } = getCartStats();
       cartItemsEl.innerHTML = cart.map(item => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
-        const lineTotal = p.sell * item.qty;
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #e2e8f0; gap:8px;">
             <div style="flex:1;">
               <div style="font-weight:700; font-size:0.9rem;">${p.name}</div>
-              <div style="font-size:0.8rem; color:#64748b;">₹${p.sell} × ${item.qty} = ₹${lineTotal}</div>
+              <div style="font-size:0.8rem; color:#64748b;">₹${p.sell} × ${item.qty} = ₹${p.sell * item.qty}</div>
             </div>
             <div class="qty-box">
-              <button type="button" onclick="changeQty('${p.id}', -1)">-</button>
+              <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
               <span>${item.qty}</span>
               <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
             </div>
           </div>
         `;
       }).join("");
-
       cartTotalEl.textContent = "₹" + total;
 
-      // DIY Kits न्यूनतम ₹250 नियम की जाँच
       if (hasDIY && total < DIY_MIN_ORDER) {
-        const needMore = DIY_MIN_ORDER - total;
-        minOrderWarning.innerHTML = `<div class="alert-box alert-warn">⚠️ DIY Kits ऑर्डर करने के लिए कुल ऑर्डर कम से कम <strong>₹${DIY_MIN_ORDER}</strong> का होना चाहिए। कृपया <strong>₹${needMore}</strong> का सामान और जोड़ें।</div>`;
-        placeOrderBtn.disabled = true;
-        placeOrderBtn.style.opacity = "0.6";
+        minOrderWarning.innerHTML = `<div class="alert-box alert-warn">⚠️ DIY Kits के लिए कुल ऑर्डर कम से कम <strong>₹${DIY_MIN_ORDER}</strong> का होना चाहिए। <strong>₹${DIY_MIN_ORDER - total}</strong> और जोड़ें।</div>`;
+        placeOrderBtn.disabled = true; placeOrderBtn.style.opacity = "0.6";
       } else if (hasDIY && total >= DIY_MIN_ORDER) {
-        minOrderWarning.innerHTML = `<div class="alert-box alert-ok">✅ आपका DIY Kits ऑर्डर ₹${DIY_MIN_ORDER} से ऊपर है। आप ऑर्डर प्लेस कर सकते हैं।</div>`;
-        placeOrderBtn.disabled = false;
-        placeOrderBtn.style.opacity = "1";
+        minOrderWarning.innerHTML = `<div class="alert-box alert-ok">✅ DIY Kits ऑर्डर ₹${DIY_MIN_ORDER} से ऊपर है।</div>`;
+        placeOrderBtn.disabled = false; placeOrderBtn.style.opacity = "1";
       } else {
         minOrderWarning.innerHTML = "";
-        placeOrderBtn.disabled = false;
-        placeOrderBtn.style.opacity = "1";
+        placeOrderBtn.disabled = false; placeOrderBtn.style.opacity = "1";
       }
     }
 
-    document.getElementById("openCartBtn").onclick = () => {
-      orderStatus.textContent = "";
-      updateCartUI();
-      cartDrawer.classList.add("open");
-    };
-    document.getElementById("closeCartBtn").onclick = () => {
-      cartDrawer.classList.remove("open");
-    };
+    document.getElementById("openCartBtn").onclick = () => { orderStatus.textContent = ""; updateCartUI(); cartDrawer.classList.add("open"); };
+    document.getElementById("closeCartBtn").onclick = () => cartDrawer.classList.remove("open");
     searchInput.addEventListener("input", renderProducts);
-    document.getElementById("brandLogo").onclick = () => {
-      activeCategory = "All";
-      searchInput.value = "";
-      renderCategories();
-      renderProducts();
+    document.getElementById("brandLogo").onclick = () => { activeCategory = "All"; searchInput.value = ""; renderCategories(); renderProducts(); };
+
+    // WhatsApp Order Button
+    whatsappOrderBtn.onclick = () => {
+      if (!cart.length) { orderStatus.style.color = "#dc2626"; orderStatus.textContent = "पहले कार्ट में कोई प्रोडक्ट जोड़ें।"; return; }
+      const { total, hasDIY } = getCartStats();
+      if (hasDIY && total < DIY_MIN_ORDER) { orderStatus.style.color = "#dc2626"; orderStatus.textContent = `DIY Kits के लिए कम से कम ₹${DIY_MIN_ORDER} का ऑर्डर ज़रूरी है।`; return; }
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const phone = document.getElementById("custPhone").value.trim() || "N/A";
+      const pin = document.getElementById("custPin").value.trim() || "N/A";
+      const addr = document.getElementById("custAddress").value.trim() || "N/A";
+      const note = document.getElementById("custNote").value.trim() || "N/A";
+      const lines = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        return p ? `• ${p.name} (x${item.qty}) = ₹${p.sell * item.qty}` : "";
+      }).filter(Boolean).join("\n");
+      const msg = `🛒 *${STORE_NAME} Order*\n\n*Items:*\n${lines}\n\n*Total:* ₹${total}\n*Name:* ${name}\n*Phone:* ${phone}\n*Pincode:* ${pin}\n*Address:* ${addr}\n*Note:* ${note}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     };
 
-    // Formspree Checkout Submission
+    // Formspree Checkout
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!cart.length) {
-        orderStatus.style.color = "#dc2626";
-        orderStatus.textContent = "पहले कार्ट में कोई प्रोडक्ट जोड़ें।";
-        return;
-      }
-
+      if (!cart.length) return;
       const { total, hasDIY } = getCartStats();
-      if (hasDIY && total < DIY_MIN_ORDER) {
-        orderStatus.style.color = "#dc2626";
-        orderStatus.textContent = `DIY Kits के लिए कुल ऑर्डर कम से कम ₹${DIY_MIN_ORDER} का होना ज़रूरी है।`;
-        return;
-      }
+      if (hasDIY && total < DIY_MIN_ORDER) { orderStatus.style.color = "#dc2626"; orderStatus.textContent = `DIY Kits के लिए कम से कम ₹${DIY_MIN_ORDER} का ऑर्डर ज़रूरी है।`; return; }
 
       const custName = document.getElementById("custName").value.trim();
       const custPhone = document.getElementById("custPhone").value.trim();
       const custPin = document.getElementById("custPin").value.trim();
       const custAddress = document.getElementById("custAddress").value.trim();
       const custNote = document.getElementById("custNote").value.trim();
-
       let profit = 0;
-      const summaryLines = [];
-
-      cart.forEach(item => {
+      const summaryLines = cart.map(item => {
         const p = products.find(x => x.id === item.id);
-        if (!p) return;
-        const lineSell = p.sell * item.qty;
-        const lineProfit = (p.sell - p.cost) * item.qty;
-        profit += lineProfit;
-        summaryLines.push(`${p.name} (x${item.qty}) = ₹${lineSell}`);
-      });
+        if (!p) return "";
+        profit += (p.sell - p.cost) * item.qty;
+        return `${p.name} (x${item.qty}) = ₹${p.sell * item.qty}`;
+      }).filter(Boolean);
 
-      const payload = {
-        store: "Electro Bazar",
-        customer_name: custName,
-        phone: custPhone,
-        pincode: custPin,
-        address: custAddress,
-        note: custNote || "N/A",
-        items: summaryLines.join(" | "),
-        total_amount: "₹" + total,
-        order_date: new Date().toLocaleString("en-IN")
-      };
-
-      placeOrderBtn.disabled = true;
-      placeOrderBtn.textContent = "ऑर्डर भेजा जा रहा है...";
-      orderStatus.style.color = "#1d4ed8";
-      orderStatus.textContent = "कृपया प्रतीक्षा करें...";
-
+      placeOrderBtn.disabled = true; placeOrderBtn.textContent = "ऑर्डर भेजा जा रहा है...";
       try {
         const res = await fetch(FORMSPREE_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            store: STORE_NAME, customer_name: custName, phone: custPhone,
+            pincode: custPin, address: custAddress, note: custNote || "N/A",
+            items: summaryLines.join(" | "), total_amount: "₹" + total,
+            order_date: new Date().toLocaleString("en-IN")
+          })
         });
-
-        if (res.ok) {
-          orders.unshift({
-            date: new Date().toLocaleDateString("en-IN"),
-            customer: custName,
-            phone: custPhone,
-            items: summaryLines.join(", "),
-            total,
-            profit
-          });
-          saveJSON(ORDERS_KEY, orders);
-
-          cart = [];
-          saveJSON(CART_KEY, cart);
-          updateCartUI();
-          e.target.reset();
-
-          orderStatus.style.color = "#15803d";
-          orderStatus.textContent = "✅ ऑर्डर सफलतापूर्वक मिल गया! जल्द ही संपर्क किया जाएगा।";
-        } else {
-          throw new Error("Formspree error");
-        }
+        if (!res.ok) throw new Error("Formspree error");
+        orders.unshift({ date: new Date().toLocaleDateString("en-IN"), customer: custName, phone: custPhone, items: summaryLines.join(", "), total, profit });
+        saveJSON(ORDERS_KEY, orders);
+        cart = []; saveJSON(CART_KEY, cart); updateCartUI(); e.target.reset();
+        orderStatus.style.color = "#15803d"; orderStatus.textContent = "✅ ऑर्डर सफलतापूर्वक मिल गया!";
       } catch (err) {
-        orderStatus.style.color = "#dc2626";
-        orderStatus.textContent = "ऑर्डर भेजने में दिक्कत आई। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें।";
+        orderStatus.style.color = "#dc2626"; orderStatus.textContent = "ऑर्डर भेजने में दिक्कत आई।";
       } finally {
-        placeOrderBtn.disabled = false;
-        placeOrderBtn.textContent = "Place Order (Cash / Confirm via Email)";
+        placeOrderBtn.disabled = false; placeOrderBtn.textContent = "Place Order (Cash / Confirm via Email)";
       }
     });
 
-    // Hidden Admin Lock (Trigger: footer dot '•', Code: saiyad kadir 291211)
+    // Admin Panel
     const authModal = document.getElementById("authModal");
     const adminModal = document.getElementById("adminModal");
     const adminPassInput = document.getElementById("adminPassInput");
     const authMsg = document.getElementById("authMsg");
-
-    document.getElementById("secretTrigger").onclick = () => {
-      adminPassInput.value = "";
-      authMsg.textContent = "";
-      authModal.classList.add("open");
-      setTimeout(() => adminPassInput.focus(), 50);
-    };
+    document.getElementById("secretTrigger").onclick = () => { adminPassInput.value = ""; authMsg.textContent = ""; authModal.classList.add("open"); setTimeout(() => adminPassInput.focus(), 50); };
     document.getElementById("closeAuthBtn").onclick = () => authModal.classList.remove("open");
     document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
-
     function verifyAdminLogin() {
-      const entered = adminPassInput.value.trim().toLowerCase();
-      if (entered === ADMIN_SECRET.toLowerCase()) {
-        authModal.classList.remove("open");
-        renderAdmin();
-        adminModal.classList.add("open");
-      } else {
-        authMsg.textContent = "गलत पासवर्ड! दोबारा कोशिश करें।";
-      }
+      if (adminPassInput.value.trim().toLowerCase() === ADMIN_SECRET.toLowerCase()) {
+        authModal.classList.remove("open"); renderAdmin(); adminModal.classList.add("open");
+      } else { authMsg.textContent = "गलत पासवर्ड!"; }
     }
     document.getElementById("loginAdminBtn").onclick = verifyAdminLogin;
     adminPassInput.addEventListener("keydown", e => { if (e.key === "Enter") verifyAdminLogin(); });
 
-    // Live profit preview in Admin Form
     function updateProfitPreview() {
-      const c = Number(document.getElementById("pCost").value || 0);
-      const s = Number(document.getElementById("pSell").value || 0);
-      const m = s - c;
+      const m = Number(document.getElementById("pSell").value || 0) - Number(document.getElementById("pCost").value || 0);
       const el = document.getElementById("profitPreview");
       el.textContent = `Margin: ₹${m} / item`;
       el.style.color = m >= 0 ? "var(--ok)" : "var(--danger)";
@@ -981,7 +684,7 @@
 
     document.getElementById("addProductForm").addEventListener("submit", e => {
       e.preventDefault();
-      const newProd = {
+      products.unshift({
         id: "p" + Date.now(),
         name: document.getElementById("pName").value.trim(),
         category: document.getElementById("pCat").value,
@@ -990,67 +693,31 @@
         mrp: Number(document.getElementById("pMrp").value || 0),
         img: document.getElementById("pImg").value.trim(),
         desc: document.getElementById("pDesc").value.trim()
-      };
-      products.unshift(newProd);
-      saveJSON(PRODUCTS_KEY, products);
-      e.target.reset();
-      updateProfitPreview();
-      renderCategories();
-      renderProducts();
-      renderAdmin();
+      });
+      saveJSON(PRODUCTS_KEY, products); e.target.reset(); updateProfitPreview();
+      renderCategories(); renderProducts(); renderAdmin();
     });
 
     function deleteProduct(id) {
       if (!confirm("क्या आप इस प्रोडक्ट को हटाना चाहते हैं?")) return;
       products = products.filter(p => p.id !== id);
-      saveJSON(PRODUCTS_KEY, products);
-      renderCategories();
-      renderProducts();
-      renderAdmin();
+      saveJSON(PRODUCTS_KEY, products); renderCategories(); renderProducts(); renderAdmin();
     }
 
     function renderAdmin() {
       document.getElementById("statProducts").textContent = products.length;
       document.getElementById("statOrders").textContent = orders.length;
-      const totalProfit = orders.reduce((s, o) => s + Number(o.profit || 0), 0);
-      document.getElementById("statProfit").textContent = "₹" + totalProfit;
-
-      const prodRows = document.getElementById("adminProductRows");
-      prodRows.innerHTML = products.map(p => {
+      document.getElementById("statProfit").textContent = "₹" + orders.reduce((s, o) => s + Number(o.profit || 0), 0);
+      document.getElementById("adminProductRows").innerHTML = products.map(p => {
         const profit = Number(p.sell) - Number(p.cost);
-        return `
-          <tr>
-            <td><strong>${p.name}</strong></td>
-            <td>${p.category}</td>
-            <td>₹${p.cost}</td>
-            <td>₹${p.sell}</td>
-            <td style="color:${profit >= 0 ? '#15803d' : '#dc2626'}; font-weight:700;">₹${profit}</td>
-            <td><button class="btn danger" style="width:auto; padding:5px 10px;" onclick="deleteProduct('${p.id}')">Delete</button></td>
-          </tr>
-        `;
+        return `<tr><td><strong>${p.name}</strong></td><td>${p.category}</td><td>₹${p.cost}</td><td>₹${p.sell}</td><td style="color:${profit >= 0 ? '#15803d' : '#dc2626'}; font-weight:700;">₹${profit}</td><td><button class="btn danger" style="width:auto; padding:5px 10px;" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`;
       }).join("");
-
-      const orderRows = document.getElementById("adminOrderRows");
-      if (!orders.length) {
-        orderRows.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">अभी कोई ऑर्डर सेव नहीं है।</td></tr>`;
-      } else {
-        orderRows.innerHTML = orders.map(o => `
-          <tr>
-            <td>${o.date}</td>
-            <td>${o.customer}</td>
-            <td>${o.phone}</td>
-            <td>${o.items}</td>
-            <td>₹${o.total}</td>
-            <td style="color:#15803d; font-weight:700;">₹${o.profit}</td>
-          </tr>
-        `).join("");
-      }
+      document.getElementById("adminOrderRows").innerHTML = orders.length
+        ? orders.map(o => `<tr><td>${o.date}</td><td>${o.customer}</td><td>${o.phone}</td><td>${o.items}</td><td>₹${o.total}</td><td style="color:#15803d; font-weight:700;">₹${o.profit}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center; color:#64748b;">अभी कोई ऑर्डर सेव नहीं है।</td></tr>`;
     }
 
-    // Initial Render
-    renderCategories();
-    renderProducts();
-    updateCartUI();
+    renderCategories(); renderProducts(); updateCartUI();
   </script>
 </body>
 </html>
