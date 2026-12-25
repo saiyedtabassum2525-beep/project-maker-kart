@@ -1,2 +1,3 @@
-# electro-bazar
-Electro Bazar is a modern online electronics store offering LEDs, sensors, motors, Arduino, robotics, DIY kits, and electronic components across India. Built for smart shopping with secure payments, easy ordering, product management, and a seamless customer experience.
+Project Maker & Kart is an online store built for students, makers, hobbyists, and technicians looking for reliable DIY kits, sensors, electronics modules, cables, audio gear, combo packs, and everyday utility items. The platform focuses on practical components for school projects, robotics experiments, and quick repairs, backed by clear product listings, simple ordering, and fast dispatch across India.
+
+Project Maker & Kart छात्रों, मेकर्स, हॉबीज़ रखने वालों और टेक्नीशियन्स के लिए बनाया गया एक ऑनलाइन स्टोर है, जहाँ DIY किट्स, सेंसर्स, इलेक्ट्रॉनिक्स मॉड्यूल्स, केबल्स, ऑडियो गियर, कॉम्बो पैक्स और रोज़मर्रा के काम आने वाले सामान आसानी से मिल जाते हैं। यह प्लेटफ़ॉर्म स्कूल प्रोजेक्ट्स, रोबोटिक्स एक्सपेरिमेंट्स और तुरंत होने वाली मरम्मत के लिए ज़रूरी पुर्ज़ों पर केंद्रित है, साथ ही साफ़ जानकारी, आसान ऑर्डरिंग और पूरे भारत में तेज़ डिस्पैच की सुविधा देता है।
